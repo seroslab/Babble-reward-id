@@ -1,22 +1,14 @@
 
 workflows:
-  bubble-reward-android:
+  android-build:
     name: Bubble Reward ID Android
     max_build_duration: 60
-    instance_type: linux_x2
-
     environment:
       flutter: stable
-
     scripts:
-      - name: Prepare Android project
-        script: flutter create --platforms=android --org id.bubblereward .
-
-      - name: Install dependencies
+      - name: Get dependencies
         script: flutter pub get
-
       - name: Build APK
         script: flutter build apk --release
-
     artifacts:
-      - build/app/outputs/flutter-apk/app-release.apk
+      - build/app/outputs/flutter-apk/*.apk
